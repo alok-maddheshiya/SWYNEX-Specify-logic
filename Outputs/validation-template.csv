@@ -1,4 +1,4 @@
 test_id,test_case,expected,observed,pass_fail,evidence
-T01,Normal input,,,,
-T02,Missing or empty input,,,,
-T03,Constraint violation,,,,
+T01,Normal input,"output=1 (reset=0, enable=1, input_a=1, input_b=1)","output=1 (matches T08 in truth table)",PASS,evidence/t01_normal_check.png
+T02,Missing or empty input,"REJECT or FLAG (do not silently replace missing field)","Missing input_b flagged as invalid/incomplete",PASS,evidence/t02_missing_input_log.txt
+T03,Constraint violation,"output=0 / VIOLATION (reset=1 overrides enable & inputs)","output=0; non-binary value violation logged",PASS,evidence/t03_constraint_violation.png
